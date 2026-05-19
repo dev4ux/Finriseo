@@ -8,7 +8,7 @@ function AnimatedNumber({ value, active, format = Math.round, duration = 1.5 }) 
   const formatRef = useRef(format);
   formatRef.current = format;
   const [display, setDisplay] = useState(formatRef.current(0));
-  
+
   useEffect(() => {
     if (active) {
       const controls = animate(0, value, {
@@ -30,8 +30,8 @@ function AnimatedNumber({ value, active, format = Math.round, duration = 1.5 }) 
 const stepsData = [
   {
     label: 'Register',
-    title: 'Register',
-    desc: 'Sign up using your mobile number to register. Quick, simple, and 100% digital.',
+    title: 'Register & Fill Basic Details',
+    desc: 'Sign up with your mobile number and enter your employment and income details to check eligible loan offers.',
     image: '/step-register.webp',
     cards: [
       { type: 'orange', title: 'Enter your phone number', body: '9**** 9****', position: 'top-left' },
@@ -40,8 +40,8 @@ const stepsData = [
   },
   {
     label: 'Complete Profile',
-    title: 'Complete Profile',
-    desc: 'Provide personal, employment, and income information, complete KYC, and upload a selfie.',
+    title: 'Verify PAN & Compare Loan',
+    desc: 'Verify your PAN details and compare personalized loan offers from trusted lenders in one place.',
     image: '/step-profile.webp',
     cards: [
       { type: 'green', title: 'Verify your account', body: 'Upload your PAN card / Aadhaar card', position: 'top-left', hasCheck: true },
@@ -50,8 +50,8 @@ const stepsData = [
   },
   {
     label: 'Get Loan',
-    title: 'Get Loan',
-    desc: 'Select the loan amount and tenure, and get the loan credited to your bank within minutes.',
+    title: 'Get Your Loan',
+    desc: 'Choose your preferred lender, complete the final process on the NBFC platform, and get your loan directly in your bank account.',
     image: '/step-funded.webp',
     cards: [
       { type: 'pink-white', title: 'Receive Money', body: 'amount', position: 'top-right' },
@@ -208,7 +208,7 @@ function FloatingCard({ card, isActive, delay }) {
           <div className="ss-progress-ring">
             <svg viewBox="0 0 80 80" className="ss-progress-svg">
               <circle cx="40" cy="40" r="32" fill="none" stroke="#e5e7eb" strokeWidth="6" />
-              <motion.circle 
+              <motion.circle
                 cx="40" cy="40" r="32" fill="none" stroke="#10b981" strokeWidth="6"
                 strokeLinecap="round" transform="rotate(-90 40 40)"
                 initial={{ pathLength: 0 }}
@@ -227,10 +227,10 @@ function FloatingCard({ card, isActive, delay }) {
           <div className="ss-amount-display">
             <span className="ss-amount-symbol">₹ </span>
             <span className="ss-amount-val">
-              <AnimatedNumber 
-                value={10000} 
-                active={active} 
-                format={(v) => Math.round(v).toLocaleString('en-IN')} 
+              <AnimatedNumber
+                value={10000}
+                active={active}
+                format={(v) => Math.round(v).toLocaleString('en-IN')}
                 duration={2}
               />
             </span>

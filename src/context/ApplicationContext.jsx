@@ -33,14 +33,26 @@ const INITIAL_DATA = {
  * backend via HTTPS and never cached on the client.
  */
 export function ApplicationProvider({ children }) {
-  const [data, setData] = useState(INITIAL_DATA);
+  const [data, setData] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('fintech_apply_data');
+      return saved ? JSON.parse(saved) : INITIAL_DATA;
+    } catch (e) {
+      return INITIAL_DATA;
+    }
+  });
 
   const updateData = useCallback((updates) => {
-    setData((prev) => ({ ...prev, ...updates }));
+    setData((prev) => {
+      const newData = { ...prev, ...updates };
+      sessionStorage.setItem('fintech_apply_data', JSON.stringify(newData));
+      return newData;
+    });
   }, []);
 
   const resetData = useCallback(() => {
     setData(INITIAL_DATA);
+    sessionStorage.removeItem('fintech_apply_data');
   }, []);
 
   return (

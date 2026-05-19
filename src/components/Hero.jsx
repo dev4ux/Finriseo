@@ -2,8 +2,17 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Zap, FileText, ShieldCheck } from 'lucide-react';
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { useApplicationContext } from '../context/ApplicationContext';
 import { COMPANY } from '../config/company';
 import './Hero.css';
+
+const schema = z.object({
+  fullName: z.string().min(2, 'Full name is required'),
+  mobile: z.string().regex(/^[6-9]\d{9}$/, 'Enter valid 10-digit mobile'),
+});
 
 const APPROVAL_TEXTS = [
   "get approved.",        // English
@@ -17,12 +26,16 @@ const APPROVAL_TEXTS = [
 
 function Hero() {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    fullName: '',
-    mobile: '',
-  });
-  const [errors, setErrors] = useState({});
+  const { data, updateData } = useApplicationContext();
   const [textIndex, setTextIndex] = useState(0);
+
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      fullName: data.fullName || '',
+      mobile: data.mobile || '',
+    },
+  });
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -44,29 +57,9 @@ function Hero() {
     mouseY.set(clientY - top);
   };
 
-  const handleChange = (field, value) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    setErrors((prev) => ({ ...prev, [field]: '' }));
-  };
-
-  const validate = () => {
-    const errs = {};
-    if (!formData.fullName.trim()) errs.fullName = 'Full name is required';
-    if (!/^[6-9]\d{9}$/.test(formData.mobile)) errs.mobile = 'Enter valid 10-digit mobile';
-    setErrors(errs);
-    return Object.keys(errs).length === 0;
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validate()) {
-      navigate('/apply', {
-        state: {
-          fullName: formData.fullName,
-          mobile: formData.mobile,
-        },
-      });
-    }
+  const onSubmit = (values) => {
+    updateData(values);
+    navigate('/apply', { state: values });
   };
 
   return (
@@ -138,7 +131,7 @@ function Hero() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4, type: 'spring', damping: 25 }}
         >
-          <form className="hero__form" onSubmit={handleSubmit} id="lead-form" noValidate>
+          <form className="hero__form" onSubmit={handleSubmit(onSubmit)} id="lead-form" noValidate>
 
             <h2 className="hero__form-title">Check Your Eligibility</h2>
             <p className="hero__form-desc">Get personalized loan offers in 2 minutes</p>
@@ -146,30 +139,27 @@ function Hero() {
             <div className="form-group hero-mobile-hide">
               <label htmlFor="lead-name" className="form-label">Full Name</label>
               <input
+                {...register('fullName')}
                 id="lead-name"
-                type="text"
                 className={`form-input ${errors.fullName ? 'form-input--error' : ''}`}
                 placeholder="Enter your full name"
-                value={formData.fullName}
-                onChange={(e) => handleChange('fullName', e.target.value)}
                 autoComplete="name"
               />
-              {errors.fullName && <span className="form-error" role="alert">{errors.fullName}</span>}
+              {errors.fullName && <span className="form-error" role="alert">{errors.fullName.message}</span>}
             </div>
 
             <div className="form-group" style={{ marginBottom: 'var(--sp-2)' }}>
               <label htmlFor="lead-mobile" className="form-label">Mobile Number</label>
               <input
+                {...register('mobile')}
                 id="lead-mobile"
                 type="tel"
                 className={`form-input ${errors.mobile ? 'form-input--error' : ''}`}
                 placeholder="10-digit mobile number"
                 maxLength={10}
-                value={formData.mobile}
-                onChange={(e) => handleChange('mobile', e.target.value.replace(/\D/g, ''))}
                 autoComplete="tel"
               />
-              {errors.mobile && <span className="form-error" role="alert">{errors.mobile}</span>}
+              {errors.mobile && <span className="form-error" role="alert">{errors.mobile.message}</span>}
             </div>
 
             <button type="submit" className="btn btn--cta btn--lg btn--full" id="lead-submit">

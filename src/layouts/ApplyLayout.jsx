@@ -1,5 +1,4 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { ApplicationProvider, useApplicationContext } from '../context/ApplicationContext';
 import { CheckCircle, Sparkles, ShieldCheck, FileText, Zap, IndianRupee } from 'lucide-react';
 import './ApplyLayout.css';
 
@@ -38,7 +37,6 @@ function ApplyProgress() {
 
 function ApplyLayout() {
   return (
-    <ApplicationProvider>
       <div className="apply-layout-split">
         {/* Left Side: Value Props & Brand */}
         <div className="apply-layout__left">
@@ -95,7 +93,6 @@ function ApplyLayout() {
           </div>
         </div>
       </div>
-    </ApplicationProvider>
   );
 }
 

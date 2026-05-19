@@ -8,10 +8,10 @@ import './ApplyFlow.css';
 
 const schema = z.object({
   employmentType: z.string().min(1, 'Select your employment type'),
-  monthlyIncome: z.string().min(1, 'Monthly income is required'),
+  monthlyIncome: z.coerce.number().positive('Monthly income is required'),
   employer: z.string().min(1, 'Employer name is required'),
   experience: z.string().min(1, 'Select your work experience'),
-  loanAmount: z.string().min(1, 'Enter desired loan amount'),
+  loanAmount: z.coerce.number().positive('Enter desired loan amount'),
   loanPurpose: z.string().min(1, 'Select loan purpose'),
 });
 

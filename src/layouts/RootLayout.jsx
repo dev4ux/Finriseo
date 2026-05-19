@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import { ApplicationProvider } from '../context/ApplicationContext';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ErrorBoundary from '../components/ErrorBoundary';
@@ -13,7 +14,7 @@ function RootLayout() {
   }, [pathname]);
 
   return (
-    <>
+    <ApplicationProvider>
       <a href="#main-content" className="skip-nav">Skip to main content</a>
       <Navbar />
       <main id="main-content">
@@ -22,7 +23,7 @@ function RootLayout() {
         </ErrorBoundary>
       </main>
       <Footer />
-    </>
+    </ApplicationProvider>
   );
 }
 
