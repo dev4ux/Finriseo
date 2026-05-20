@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useMotionValueEvent, animate } from 'framer-motion';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, Smartphone, ShieldCheck } from 'lucide-react';
 import './ScrollSteps.css';
 
 /* ── Helper: Animated Number ── */
@@ -32,20 +32,20 @@ const stepsData = [
     label: 'Register',
     title: 'Register & Fill Basic Details',
     desc: 'Sign up with your mobile number and enter your employment and income details to check eligible loan offers.',
-    image: '/step-register.webp',
+    image: '/step1.png',
     cards: [
-      { type: 'orange', title: 'Enter your phone number', body: '9**** 9****', position: 'top-left' },
-      { type: 'pink', title: 'Enter OTP', body: 'otp', position: 'bottom-right' },
+      { type: 'mobile-input', position: 'top-left' },
+      { type: 'slider-card', position: 'bottom-right' },
     ],
   },
   {
     label: 'Complete Profile',
     title: 'Verify PAN & Compare Loan',
     desc: 'Verify your PAN details and compare personalized loan offers from trusted lenders in one place.',
-    image: '/step-profile.webp',
+    image: '/step2.png',
     cards: [
-      { type: 'green', title: 'Verify your account', body: 'Upload your PAN card / Aadhaar card', position: 'top-left', hasCheck: true },
-      { type: 'pink', title: 'Upload Picture', body: 'progress', position: 'bottom-right' },
+      { type: 'pan-verify', position: 'top-left' },
+      { type: 'lenders-card', position: 'bottom-right' },
     ],
   },
   {
@@ -143,7 +143,7 @@ function StepLabel({ step, isActive }) {
   });
 
   return (
-    <motion.div className="ss__step-label" style={{ opacity: active ? 1 : 0.35 }}>
+    <motion.div className={`ss__step-label ${active ? 'ss__step-label--active' : 'ss__step-label--inactive'}`}>
       <h3 className="ss__step-name" style={{ fontWeight: active ? 700 : 400 }}>{step.title}</h3>
       <motion.div
         initial={false}
@@ -195,50 +195,111 @@ function FloatingCard({ card, isActive, delay }) {
       animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.75, y: active ? 0 : 15 }}
       transition={{ duration: 0.3, delay: active ? delay : 0, ease: "easeOut" }}
     >
-      <div className="ss-float-card__header">
-        {card.hasCheck && <CheckCircle size={16} className="ss-float-card__check" />}
-        <span className="ss-float-card__title">{card.title}</span>
-      </div>
-      <div className="ss-float-card__body">
-        {card.body === 'otp' ? (
-          <div className="ss-otp-row">
-            {[1, 2, 3, 4].map((n) => <div key={n} className="ss-otp-box">*</div>)}
+      {card.type === 'mobile-input' && (
+        <div className="ss-flex-row">
+          <div className="ss-icon-box"><Smartphone size={18} /></div>
+          <div className="ss-text-col">
+            <span className="ss-title-light">Enter your mobile number</span>
+            <span className="ss-title-bold">98765 9****</span>
           </div>
-        ) : card.body === 'progress' ? (
-          <div className="ss-progress-ring">
-            <svg viewBox="0 0 80 80" className="ss-progress-svg">
-              <circle cx="40" cy="40" r="32" fill="none" stroke="#e5e7eb" strokeWidth="6" />
-              <motion.circle
-                cx="40" cy="40" r="32" fill="none" stroke="#10b981" strokeWidth="6"
-                strokeLinecap="round" transform="rotate(-90 40 40)"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: active ? 0.5 : 0 }}
-                transition={{ duration: 1.5, delay: delay + 0.2, ease: "easeOut" }}
+        </div>
+      )}
+
+      {card.type === 'slider-card' && (
+        <div className="ss-flex-col">
+          <span className="ss-title-bold ss-mb-sm">Select Loan Amount</span>
+          <div className="ss-slider-wrap">
+            <div className="ss-slider-bar">
+              <motion.div 
+                className="ss-slider-fill" 
+                initial={{ width: '10%' }}
+                animate={active ? { width: '100%' } : { width: '10%' }}
+                transition={{ duration: 1.5, ease: "easeInOut", repeat: 2, repeatType: "reverse" }}
               />
-            </svg>
-            <div className="ss-progress-text">
-              <span className="ss-progress-num">
-                <AnimatedNumber value={50} active={active} />
-              </span>
-              <span className="ss-progress-pct">%</span>
+              <motion.div 
+                className="ss-slider-knob" 
+                initial={{ left: '10%' }}
+                animate={active ? { left: '100%' } : { left: '10%' }}
+                transition={{ duration: 1.5, ease: "easeInOut", repeat: 2, repeatType: "reverse" }}
+              />
+            </div>
+            <div className="ss-slider-labels">
+              <span>10k</span>
+              <span>5lac</span>
             </div>
           </div>
-        ) : card.body === 'amount' ? (
-          <div className="ss-amount-display">
-            <span className="ss-amount-symbol">₹ </span>
-            <span className="ss-amount-val">
-              <AnimatedNumber
-                value={10000}
-                active={active}
-                format={(v) => Math.round(v).toLocaleString('en-IN')}
-                duration={2}
-              />
-            </span>
+        </div>
+      )}
+
+      {card.type === 'pan-verify' && (
+        <div className="ss-flex-row">
+          <div className="ss-icon-box ss-icon-box--green"><ShieldCheck size={18} /></div>
+          <div className="ss-text-col">
+            <span className="ss-title-bold ss-text-green">Verify your PAN</span>
+            <span className="ss-title-light ss-text-xs">Verify your PAN in just 59 seconds</span>
           </div>
-        ) : (
-          <p className="ss-float-card__text">{card.body}</p>
-        )}
-      </div>
+        </div>
+      )}
+
+      {card.type === 'lenders-card' && (
+        <div className="ss-flex-col">
+          <span className="ss-title-bold ss-mb-sm">Verified Lenders</span>
+          <div className="ss-lenders-logos">
+            <div className="ss-lender-mock ss-lender-bajaj"><span>B</span> BAJAJ</div>
+            <div className="ss-lender-mock ss-lender-tata">TATA</div>
+            <div className="ss-lender-mock ss-lender-iifl">IIFL</div>
+          </div>
+        </div>
+      )}
+
+      {card.type !== 'mobile-input' && card.type !== 'slider-card' && card.type !== 'pan-verify' && card.type !== 'lenders-card' && (
+        <>
+          <div className="ss-float-card__header">
+            {card.hasCheck && <CheckCircle size={16} className="ss-float-card__check" />}
+            <span className="ss-float-card__title">{card.title}</span>
+          </div>
+          <div className="ss-float-card__body">
+            {card.body === 'otp' ? (
+              <div className="ss-otp-row">
+                {[1, 2, 3, 4].map((n) => <div key={n} className="ss-otp-box">*</div>)}
+              </div>
+            ) : card.body === 'progress' ? (
+              <div className="ss-progress-ring">
+                <svg viewBox="0 0 80 80" className="ss-progress-svg">
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="#e5e7eb" strokeWidth="6" />
+                  <motion.circle
+                    cx="40" cy="40" r="32" fill="none" stroke="#10b981" strokeWidth="6"
+                    strokeLinecap="round" transform="rotate(-90 40 40)"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: active ? 0.5 : 0 }}
+                    transition={{ duration: 1.5, delay: delay + 0.2, ease: "easeOut" }}
+                  />
+                </svg>
+                <div className="ss-progress-text">
+                  <span className="ss-progress-num">
+                    <AnimatedNumber value={50} active={active} />
+                  </span>
+                  <span className="ss-progress-pct">%</span>
+                </div>
+              </div>
+            ) : card.body === 'amount' ? (
+              <div className="ss-amount-display">
+                <span className="ss-amount-symbol">₹ </span>
+                <span className="ss-amount-val">
+                  <AnimatedNumber
+                    value={10000}
+                    active={active}
+                    format={(v) => Math.round(v).toLocaleString('en-IN')}
+                    duration={2}
+                  />
+                </span>
+              </div>
+            ) : (
+              <p className="ss-float-card__text">{card.body}</p>
+            )}
+          </div>
+        </>
+      )}
     </motion.div>
   );
 }

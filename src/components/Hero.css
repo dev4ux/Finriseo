@@ -1,7 +1,8 @@
 /* ===== Hero ===== */
 .hero {
   background: var(--white);
-  padding: 120px 0 var(--sp-12); /* Top padding clears navbar */
+  padding: 120px 0 var(--sp-12);
+  /* Top padding clears navbar */
   color: var(--gray-800);
   overflow: hidden;
   position: sticky;
@@ -84,21 +85,45 @@
 }
 
 @keyframes aurora-1 {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  50% { transform: translate(-5vw, 10vh) scale(1.2) rotate(10deg); }
-  100% { transform: translate(10vw, -5vh) scale(0.9) rotate(-5deg); }
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(-5vw, 10vh) scale(1.2) rotate(10deg);
+  }
+
+  100% {
+    transform: translate(10vw, -5vh) scale(0.9) rotate(-5deg);
+  }
 }
 
 @keyframes aurora-2 {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  50% { transform: translate(10vw, -10vh) scale(1.1) rotate(-10deg); }
-  100% { transform: translate(-5vw, 5vh) scale(1.2) rotate(5deg); }
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(10vw, -10vh) scale(1.1) rotate(-10deg);
+  }
+
+  100% {
+    transform: translate(-5vw, 5vh) scale(1.2) rotate(5deg);
+  }
 }
 
 @keyframes aurora-3 {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  50% { transform: translate(-10vw, -5vh) scale(1.3) rotate(15deg); }
-  100% { transform: translate(5vw, 10vh) scale(0.8) rotate(-10deg); }
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(-10vw, -5vh) scale(1.3) rotate(15deg);
+  }
+
+  100% {
+    transform: translate(5vw, 10vh) scale(0.8) rotate(-10deg);
+  }
 }
 
 .hero__inner {
@@ -106,23 +131,44 @@
   grid-template-columns: 1fr 500px;
   grid-template-rows: auto auto;
   gap: var(--sp-8) var(--sp-16);
-  align-items: start;
+  align-items: center;
   position: relative;
   z-index: 1;
   width: 100%;
 }
 
-/* Desktop: form spans entire right column */
+/* Desktop: form is vertically centered in the right column */
 .hero__form-wrap {
   grid-column: 2;
-  grid-row: 1 / 3;
+  grid-row: 1;
   align-self: center;
 }
 
-/* Desktop: badges sit under left content */
-.hero__badges {
+.hero__content {
   grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+}
+
+/* Desktop: badges sit under content and span full width horizontally */
+.hero__badges {
+  grid-column: 1 / 3;
   grid-row: 2;
+  display: flex;
+  flex-direction: row;
+  gap: var(--sp-6);
+  margin-top: var(--sp-4);
+
+  /* Glassmorphism effect */
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  border-left: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-2xl);
+  padding: var(--sp-6) var(--sp-8);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
 }
 
 /* ── Left: Content ── */
@@ -139,19 +185,22 @@
   display: inline-block;
   position: relative;
   min-width: 400px;
-  height: 1.2em; /* Keep height fixed to prevent jumping */
+  height: 1.2em;
+  /* Keep height fixed to prevent jumping */
 }
 
 @media (max-width: 768px) {
   .hero__title--rotator {
     min-width: 100%;
-    display: block; /* Stack it nicely */
+    display: block;
+    /* Stack it nicely */
   }
 }
 
 .hero__title--accent {
   color: var(--green-700);
-  position: absolute; /* Stack animations on top of each other */
+  position: absolute;
+  /* Stack animations on top of each other */
   left: 0;
   display: inline-block;
   white-space: nowrap;
@@ -171,7 +220,8 @@
 }
 
 .hero__subtitle {
-  font-size: var(--text-xl); /* Increased from lg to xl */
+  font-size: var(--text-xl);
+  /* Increased from lg to xl */
   color: var(--gray-600);
   line-height: 1.6;
   margin-bottom: var(--sp-10);
@@ -179,28 +229,41 @@
 }
 
 /* Badges — expanded card style */
-.hero__badges {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-6);
-}
+/* .hero__badges definition moved above */
 
 .hero__badge-item {
   display: flex;
   align-items: flex-start;
   gap: var(--sp-4);
+  flex: 1;
+  position: relative;
+}
+
+/* Vertical line dividers between badges */
+.hero__badge-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--sp-6) * -0.5);
+  /* exactly halfway in the gap */
+  top: 10%;
+  height: 80%;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.08);
 }
 
 .hero__badge-icon-wrap {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, var(--emerald-500), var(--green-600));
-  color: var(--white);
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.hero__badge-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .hero__badge-text {
@@ -210,13 +273,13 @@
 }
 
 .hero__badge-title {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   font-weight: 700;
   color: var(--gray-900);
 }
 
 .hero__badge-desc {
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   color: var(--gray-500);
   line-height: 1.4;
 }
@@ -312,7 +375,8 @@
   height: 60px;
   font-size: var(--text-lg);
   background-color: var(--white);
-  color: var(--green-900); /* Matched to the form background */
+  color: var(--green-900);
+  /* Matched to the form background */
 }
 
 .hero__form .btn--cta:hover {
@@ -340,7 +404,7 @@
   border-radius: 50%;
   background-color: var(--white);
   border: 3px solid var(--emerald-500);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   cursor: grab;
 }
 
@@ -350,7 +414,7 @@
   border-radius: 50%;
   background-color: var(--white);
   border: 3px solid var(--emerald-500);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   cursor: grab;
 }
 
@@ -479,36 +543,45 @@
   }
 
   /* Mobile order: content(1) → form(2) → badges(3) */
-  .hero__content { order: 1; }
+  .hero__content {
+    order: 1;
+  }
+
   .hero__form-wrap {
     order: 2;
     grid-column: auto;
     grid-row: auto;
   }
-  
+
   .hero-mobile-hide {
     display: none !important;
   }
 
-  /* Make badges a single horizontal row on mobile */
+  /* Make badges a 2x2 grid on mobile */
   .hero__badges {
     order: 3;
     grid-column: auto;
     grid-row: auto;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--sp-2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6) var(--sp-4);
     width: 100%;
     margin-top: var(--sp-4);
+    padding: var(--sp-5);
+    border-radius: var(--radius-xl);
+  }
+
+  /* Hide vertical lines on mobile grid */
+  .hero__badge-item:not(:last-child)::after {
+    display: none;
   }
 
   .hero__badge-item {
+    display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: var(--sp-2);
-    flex: 1;
   }
 
   .hero__badge-icon-wrap {
@@ -529,7 +602,8 @@
   }
 
   .hero__badge-desc {
-    display: none; /* Hide descriptions on mobile to fit in one line */
+    display: none;
+    /* Hide descriptions on mobile to fit in one line */
   }
 
   .hero__title {

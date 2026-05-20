@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Zap, FileText, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,6 +8,12 @@ import { z } from 'zod';
 import { useApplicationContext } from '../context/ApplicationContext';
 import { COMPANY } from '../config/company';
 import './Hero.css';
+
+// Importing logos
+import compareLendersIcon from '../assets/compareLenders.svg';
+import eligibilityIcon from '../assets/Eligibility.svg';
+import processIcon from '../assets/Process.svg';
+import zeroPaperworkIcon from '../assets/zeroPaperwork.svg';
 
 const schema = z.object({
   fullName: z.string().min(2, 'Full name is required'),
@@ -120,7 +126,7 @@ function Hero() {
               visible: { opacity: 1, x: 0, transition: { type: 'spring', damping: 25, stiffness: 100 } }
             }}
           >
-            We compare offers from {COMPANY.stats.partners} RBI-registered NBFCs to find you the
+            We compare offers from verified RBI-registered NBFCs to find you the
             lowest rates. 100% digital. Approval in minutes. Funds same day.
           </motion.p>
         </motion.div>
@@ -181,29 +187,38 @@ function Hero() {
         >
           <div className="hero__badge-item">
             <div className="hero__badge-icon-wrap">
-              <Zap size={20} />
+              <img src={compareLendersIcon} alt="Compare Lenders" className="hero__badge-icon-img" />
             </div>
             <div className="hero__badge-text">
-              <span className="hero__badge-title">10-Minute Approval</span>
-              <span className="hero__badge-desc">AI-powered instant eligibility check</span>
+              <span className="hero__badge-title">Compare Lenders</span>
+              <span className="hero__badge-desc">Find suitable offers from verified banks & NBFCs</span>
             </div>
           </div>
           <div className="hero__badge-item">
             <div className="hero__badge-icon-wrap">
-              <FileText size={20} />
+              <img src={eligibilityIcon} alt="Check Eligibility" className="hero__badge-icon-img" />
+            </div>
+            <div className="hero__badge-text">
+              <span className="hero__badge-title">Check Eligibility</span>
+              <span className="hero__badge-desc">Know your chances before applying</span>
+            </div>
+          </div>
+          <div className="hero__badge-item">
+            <div className="hero__badge-icon-wrap">
+              <img src={processIcon} alt="Digital Journey" className="hero__badge-icon-img" />
+            </div>
+            <div className="hero__badge-text">
+              <span className="hero__badge-title">Simple Digital Journey</span>
+              <span className="hero__badge-desc">Clear steps, fast process, no unnecessary hassle</span>
+            </div>
+          </div>
+          <div className="hero__badge-item">
+            <div className="hero__badge-icon-wrap">
+              <img src={zeroPaperworkIcon} alt="Zero Paperwork" className="hero__badge-icon-img" />
             </div>
             <div className="hero__badge-text">
               <span className="hero__badge-title">Zero Paperwork</span>
-              <span className="hero__badge-desc">100% digital with Aadhaar eKYC</span>
-            </div>
-          </div>
-          <div className="hero__badge-item">
-            <div className="hero__badge-icon-wrap">
-              <ShieldCheck size={20} />
-            </div>
-            <div className="hero__badge-text">
-              <span className="hero__badge-title">No Hidden Fees</span>
-              <span className="hero__badge-desc">Transparent rates, no surprises</span>
+              <span className="hero__badge-desc">100% digital process with quick online verification</span>
             </div>
           </div>
         </motion.div>

@@ -8,9 +8,10 @@
 /* ── Left Side (Value Props) ── */
 .apply-layout__left {
   display: none; /* Hidden on mobile */
-  background: linear-gradient(135deg, var(--green-50), var(--green-100));
-  flex: 1;
-  padding: var(--sp-16) var(--sp-20);
+  background: var(--green-950);
+  flex: 1.2;
+  padding: var(--sp-12) var(--sp-16);
+  padding-top: calc(var(--nav-height, 80px) + var(--sp-12));
   position: relative;
   overflow: hidden;
 }
@@ -112,13 +113,15 @@
   display: flex;
   flex-direction: column;
   padding: var(--sp-8) var(--sp-6);
+  padding-top: calc(var(--nav-height, 80px) + var(--sp-8));
   background: var(--white);
   position: relative;
 }
 
 @media (min-width: 1024px) {
   .apply-layout__right {
-    padding: var(--sp-16) var(--sp-20);
+    padding: var(--sp-12) var(--sp-16);
+    padding-top: calc(var(--nav-height, 80px) + var(--sp-12));
   }
 }
 
@@ -136,6 +139,21 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Specific to the mPokket form card */
+.apply-form--mpokket {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 30px;
+  background: var(--white);
+  border: 4px solid var(--gray-100);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  height: auto;
 }
 
 
@@ -269,5 +287,25 @@
   
   .apply-trust-title {
     font-size: var(--text-base);
+  }
+  
+  .apply-form--mpokket {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 100%;
+    min-height: calc(100vh - var(--nav-height, 80px));
+  }
+  
+  /* On mobile, remove the padding from the right side container so the form touches the edges */
+  .apply-layout__right {
+    padding: 0;
+    padding-top: var(--nav-height, 80px);
+  }
+  
+  .apply-mobile-spacer {
+    display: block !important;
+    flex: 1;
+    min-height: 24px;
   }
 }
