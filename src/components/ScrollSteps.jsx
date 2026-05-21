@@ -90,9 +90,16 @@ function ScrollSteps() {
           className="container ss__inner"
           style={{ opacity: entryOpacity, y: entryY }}
         >
+          {/* Mobile Heading */}
+          <h2 className="ss__heading ss__heading--mobile">
+            Get your loan in
+            <br />
+            <span className="ss__heading-accent">3 simple steps</span>
+          </h2>
+
           {/* ── LEFT SIDE ── */}
           <div className="ss__left">
-            <h2 className="ss__heading">
+            <h2 className="ss__heading ss__heading--desktop">
               Get your loan in
               <br />
               <span className="ss__heading-accent">3 simple steps</span>

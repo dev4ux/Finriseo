@@ -38,9 +38,9 @@ function PersonalLoanPage() {
     <ProductPageTemplate
       badge="Personal Loan"
       title="Instant Personal Loans up to ₹10 Lakhs"
-      subtitle="Get funds for any personal need — medical, travel, wedding, home renovation, or debt consolidation. Compare offers from 50+ NBFCs and get the lowest rate."
+      subtitle="Get funds for any personal need — medical, travel, wedding, home renovation, or debt consolidation. Compare offers from verified NBFCs and get the lowest rate."
       seoTitle="Personal Loan up to ₹10 Lakhs — Instant Approval"
-      seoDescription="Compare personal loan offers from 50+ RBI-registered NBFCs. Rates starting at 10.49% p.a. Approval in 10 minutes. 100% digital."
+      seoDescription="Compare personal loan offers from verified RBI-registered NBFCs. Rates starting at 10.49% p.a. Approval in 10 minutes. 100% digital."
       ctaText="Ready to apply?"
       highlights={highlights}
       features={features}

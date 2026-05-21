@@ -17,7 +17,7 @@ function SEO({ title, description, canonical }) {
     <Helmet>
       <title>{fullTitle}</title>
       {description && <meta name="description" content={description} />}
-      {canonical && <link rel="canonical" href={`https://sabkaloan.com${canonical}`} />}
+      {canonical && <link rel="canonical" href={`https://finriseo.com${canonical}`} />}
       <meta property="og:title" content={fullTitle} />
       {description && <meta property="og:description" content={description} />}
       <meta property="og:type" content="website" />

@@ -23,7 +23,7 @@ function EmiCalculator() {
       <div className="container">
         <ScrollReveal direction="up" distance={50}>
           <div className="section-header">
-            <span className="section-badge">EMI Calculator</span>
+            {/* <span className="section-badge">EMI Calculator</span> */}
             <h2 className="section-title">Plan Your Loan Repayment</h2>
             <p className="section-subtitle">
               Adjust the sliders to see how different amounts, rates, and tenures affect your monthly EMI.

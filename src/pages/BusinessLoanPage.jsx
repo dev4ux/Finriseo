@@ -39,7 +39,7 @@ function BusinessLoanPage() {
       title="Business Loans up to ₹50 Lakhs"
       subtitle="Fuel your business growth with collateral-free loans. Quick approval, minimal documentation, and flexible repayment options for SMEs and startups."
       seoTitle="Business Loan up to ₹50 Lakhs — Quick Approval"
-      seoDescription="Collateral-free business loans from ₹1L to ₹50L. Compare offers from 50+ NBFC partners. Disbursement in 48 hours."
+      seoDescription="Collateral-free business loans from ₹1L to ₹50L. Compare offers from verified NBFC partners. Disbursement in 48 hours."
       ctaText="Ready to grow your business?"
       highlights={highlights}
       features={features}

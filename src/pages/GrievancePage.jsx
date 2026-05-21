@@ -30,7 +30,7 @@ function GrievancePage() {
 
   return (
     <div className="info-page">
-      <SEO title="Grievance Redressal" description="File a complaint or grievance with SabkaLoan. Multi-level redressal mechanism per RBI guidelines." />
+      <SEO title="Grievance Redressal" description="File a complaint or grievance with Finriseo. Multi-level redressal mechanism per RBI guidelines." />
 
       <ScrollReveal>
         <section className="info-hero">

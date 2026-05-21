@@ -18,7 +18,7 @@ function LoanProducts() {
       <div className="container">
         <ScrollReveal direction="up" distance={50}>
           <div className="section-header">
-            <span className="section-badge">Loan Products</span>
+            {/* <span className="section-badge">Loan Products</span> */}
             <h2 className="section-title">Find the Right Loan for You</h2>
             <p className="section-subtitle">
               We offer a wide range of loan products through our NBFC partners.

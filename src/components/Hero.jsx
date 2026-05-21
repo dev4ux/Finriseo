@@ -142,7 +142,7 @@ function Hero() {
             <h2 className="hero__form-title">Check Your Eligibility</h2>
             <p className="hero__form-desc">Get personalized loan offers in 2 minutes</p>
 
-            <div className="form-group hero-mobile-hide">
+            <div className="form-group">
               <label htmlFor="lead-name" className="form-label">Full Name</label>
               <input
                 {...register('fullName')}
